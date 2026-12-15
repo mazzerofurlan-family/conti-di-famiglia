@@ -33,7 +33,7 @@ Si fa una volta sola, da browser, in circa 10 minuti.
 1. Crea un account su <https://supabase.com> e premi **New project**. Scegli un nome (ad esempio `conti-di-famiglia`), una password per il database (conservala) e la regione **Europe (Frankfurt)** o simile.
 2. Quando il progetto è pronto apri **SQL Editor** → **New query**, incolla tutto il contenuto del file [`supabase/schema.sql`](supabase/schema.sql) e premi **Run**. Crea le tabelle, le regole di sicurezza e l'archivio privato per gli scontrini.
 3. Apri **Authentication** → **Providers** → **Email**. Per fare prima, disattiva **Confirm email**: così potete accedere subito dopo la registrazione. Se preferite tenere la conferma, ricordate di impostare in **Authentication → URL Configuration** il *Site URL* a `https://mazzerofurlan-family.github.io/conti-di-famiglia/`.
-4. Apri **Project Settings** → **API** e copia due valori: **Project URL** e la chiave **anon public**.
+4. Apri **Project Settings** → **API Keys** e copia la chiave **Publishable key** (comincia con `sb_publishable_`; in alternativa va bene anche la vecchia *anon public*), più l'**URL del progetto** (`https://<id-progetto>.supabase.co`).
 5. Modifica il file [`public/config.json`](public/config.json) su GitHub (icona della matita) incollando i due valori, poi **Commit changes**:
 
    ```json
@@ -43,7 +43,7 @@ Si fa una volta sola, da browser, in circa 10 minuti.
    }
    ```
 
-   La chiave *anon* è pensata per essere pubblica. **Non usare mai la chiave `service_role`**: quella è segreta e non va mai scritta nel codice.
+   La chiave *publishable* (o *anon*) è pensata per essere pubblica. **Non usare mai una chiave `secret` o `service_role`**: quelle sono segrete e non vanno mai scritte nel codice.
 6. Dopo circa un minuto il sito si aggiorna. Aprilo: comparirà la schermata di accesso.
 7. **Prima persona**: registrati con la tua email e una password, poi scegli *Crea nuovo*, controlla i nomi e premi *Crea il nucleo familiare*. Dalle **Impostazioni** copia il **codice di invito**.
 8. **Seconda persona**: registrati con la sua email, scegli *Ho un codice*, inserisci il codice e premi *Unisciti*.

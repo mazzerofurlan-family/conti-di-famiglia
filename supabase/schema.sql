@@ -143,6 +143,15 @@ grant execute on function public.create_household(text, text, jsonb) to authenti
 grant execute on function public.household_taken_keys(text) to authenticated;
 grant execute on function public.join_household(text, text) to authenticated;
 
+-- ───────────── permessi di accesso alle tabelle ─────────────
+-- (necessari se in Supabase non è attiva l'opzione "Grant API access to new tables automatically")
+-- L'accesso resta comunque limitato dalle regole di sicurezza qui sotto.
+
+grant usage on schema public to authenticated;
+grant select, update on public.households to authenticated;
+grant select on public.household_members to authenticated;
+grant select, insert, update, delete on public.transactions to authenticated;
+
 -- ───────────── sicurezza: ognuno vede solo il proprio nucleo ─────────────
 
 alter table public.households        enable row level security;
